@@ -1,0 +1,601 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A Letter From ?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Homemade+Apple&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Layout: one night-sky stage. The envelope screen is centered with a runaway No button; the letter is a tear-stained paper card whose lines pop in one by one; the answer sheet closes the page. */
+:root {
+  --night: #13162a;
+  --dusk: #2a2f5a;
+  --mist: #a8b0dc;
+  --rose: #d98c9c;
+  --rose-deep: #a64a62;
+  --paper: #f4edf1;
+  --ink: #3a3351;
+  --moon: #ece6f2;
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --font-sign: "Homemade Apple", "Snell Roundhand", cursive;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--moon);
+  background: var(--night);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- sky ---------- */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 55% at 85% -8%, rgba(166, 74, 98, 0.22), transparent 62%),
+    radial-gradient(110% 80% at 8% 0%, var(--dusk) 0%, transparent 66%),
+    var(--night);
+}
+.sky canvas { position: absolute; inset: 0; }
+.moon {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 22px);
+  right: calc(env(safe-area-inset-right, 0px) + 22px);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  box-shadow: inset -15px -4px 0 0 #e8e0f0;
+  transform: rotate(-18deg);
+  filter: drop-shadow(0 0 14px rgba(232, 224, 240, 0.35));
+  opacity: 0.9;
+}
+
+main { position: relative; z-index: 1; }
+
+.screen {
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.25rem;
+  padding-block: 2rem;
+  text-align: center;
+}
+.screen.leave { opacity: 0; transition: opacity 0.5s ease; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  min-height: 48px;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.btn:focus-visible, .link-btn:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--moon);
+  outline-offset: 3px;
+}
+.btn-primary { background: var(--rose); color: #2a1220; }
+.btn-primary:hover { background: #e6a1af; }
+.btn-ghost { background: transparent; color: var(--moon); border-color: rgba(168, 176, 220, 0.55); }
+.btn-ghost:hover { border-color: var(--moon); }
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+  color: var(--mist);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- envelope ---------- */
+.scene { width: min(88vw, 360px); padding-top: min(22vw, 100px); }
+.env { position: relative; width: 100%; aspect-ratio: 3 / 2; perspective: 1100px; }
+.env-back {
+  position: absolute; inset: 0; z-index: 0; border-radius: 6px;
+  background: linear-gradient(165deg, #434990, #333972);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.5);
+}
+.env-paper {
+  position: absolute; left: 7%; right: 7%; bottom: 6%; height: 86%; z-index: 2;
+  padding: 16% 12% 0;
+  background: var(--paper); border-radius: 3px;
+  transition: transform 1s cubic-bezier(0.22, 0.8, 0.24, 1) 0.55s;
+}
+.env-paper span {
+  display: block; height: 3px; margin-bottom: 12%; border-radius: 2px;
+  background: rgba(58, 51, 81, 0.2);
+}
+.env-paper span:nth-child(2) { width: 82%; }
+.env-paper span:nth-child(3) { width: 58%; }
+.env-front {
+  position: absolute; inset: 0; z-index: 3; border-radius: 6px;
+  background: linear-gradient(200deg, #5a60a6, #444a8e);
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap {
+  position: absolute; left: 0; right: 0; top: 0; height: 55%; z-index: 4;
+  background: linear-gradient(#7078bf, #5d64a9);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+}
+.seal {
+  position: absolute; left: 50%; top: 55%; z-index: 5;
+  width: clamp(44px, 15%, 58px); aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+.seal .half {
+  position: absolute; inset: 0; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #eba6b4, #b9566d 60%, #8c3a50);
+  transition: transform 0.55s ease, opacity 0.55s ease;
+}
+.seal .l { clip-path: inset(0 50% 0 0); }
+.seal .r { clip-path: inset(0 0 0 50%); }
+.seal svg { width: 46%; height: auto; display: block; }
+
+.env.open .env-paper { transform: translateY(-64%); }
+.env.open .env-flap { animation: flap 0.8s ease forwards; }
+.env.open .seal .l { transform: translate(-14px, 6px) rotate(-16deg); opacity: 0; }
+.env.open .seal .r { transform: translate(14px, 6px) rotate(16deg); opacity: 0; }
+@keyframes flap {
+  0% { transform: rotateX(0deg); z-index: 4; }
+  49% { z-index: 4; }
+  50% { z-index: 1; }
+  100% { transform: rotateX(180deg); z-index: 1; }
+}
+
+.ask-open { max-width: 30rem; transition: opacity 0.5s ease, transform 0.5s ease; }
+.ask-open.away { opacity: 0; transform: translateY(10px); pointer-events: none; }
+h1, h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.3rem, 9vw, 3.4rem); margin-top: 0.75rem; }
+h1 em, h2 em { color: var(--rose); }
+.open-line { margin: 0.9rem 0 1.6rem; min-height: 1.6em; color: var(--mist); font-size: 1.05rem; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; }
+.yes { transform: scale(var(--yes-scale, 1)); transition: transform 0.3s ease, background 0.2s ease; }
+.slot { display: inline-block; }
+.btn.run {
+  position: fixed; z-index: 30; margin: 0;
+  transition: left 0.38s cubic-bezier(0.3, 1.35, 0.5, 1), top 0.38s cubic-bezier(0.3, 1.35, 0.5, 1), border-color 0.2s ease;
+}
+.btn.gone { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+
+/* ---------- letter ---------- */
+.letter-screen { justify-content: flex-start; padding-top: 2.5rem; padding-bottom: 4rem; gap: 1.75rem; }
+.letter-top { width: min(100%, 560px); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+.paper {
+  position: relative;
+  width: min(100%, 560px);
+  padding: clamp(1.5rem, 6vw, 2.75rem);
+  text-align: left;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f7f1f5, var(--paper) 40%, #efe6ec);
+  border-radius: 4px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 0 70px rgba(166, 74, 98, 0.07);
+}
+.paper::after {
+  content: ""; position: absolute; top: 20px; right: 22px;
+  width: 58px; height: 58px; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(58, 51, 81, 0.13);
+  background: radial-gradient(circle, rgba(58, 51, 81, 0.035) 0 58%, rgba(58, 51, 81, 0.09) 100%);
+}
+.paper:not(.in) { opacity: 0; }
+.paper.in { animation: pop 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.1) both; }
+
+.salute { margin: 0 0 1rem; font-family: var(--font-hand); font-weight: 600; font-size: 2.1rem; line-height: 1.1; }
+.msg { margin: 0 0 1.15rem; font-family: var(--font-hand); font-weight: 500; font-size: clamp(1.5rem, 5.2vw, 1.75rem); line-height: 1.45; }
+.msg strong { color: var(--rose-deep); font-weight: 600; }
+.closing { margin: 1.6rem 0 0.35rem; font-family: var(--font-hand); font-weight: 600; font-size: 1.6rem; }
+.sign { margin: 0; font-family: var(--font-sign); font-size: 1.5rem; color: var(--rose-deep); }
+
+.pop-item { transform-origin: 20% 60%; }
+.pop-item:not(.in) { opacity: 0; }
+.pop-item.in { animation: pop 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+.in.instant { animation: none; opacity: 1; }
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.9); filter: blur(5px); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.02); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- ask + answer ---------- */
+.ask, .ignored { width: min(100%, 560px); display: flex; flex-direction: column; align-items: center; gap: 1.1rem; text-align: center; }
+.ask h2 { font-size: clamp(2rem, 8vw, 2.8rem); }
+.ask p, .ignored p { margin: 0; color: var(--mist); font-size: 1.05rem; max-width: 26rem; }
+.ignored .big { font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.2; color: var(--moon); }
+
+.reply { display: flex; flex-direction: column; gap: 0.55rem; }
+.reply h2 { font-size: 2rem; margin-bottom: 0.6rem; padding-right: 64px; }
+.reply label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose-deep); margin-top: 0.6rem; }
+.reply input, .reply textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid rgba(58, 51, 81, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.4;
+}
+.reply input::placeholder, .reply textarea::placeholder { color: rgba(58, 51, 81, 0.55); }
+.reply input:focus-visible, .reply textarea:focus-visible { outline-color: var(--rose-deep); outline-offset: 2px; }
+.reply textarea { resize: vertical; min-height: 9rem; }
+.reply-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.reply .btn-ink { background: transparent; color: var(--ink); border-color: rgba(58, 51, 81, 0.45); }
+.reply .btn-ink:hover { border-color: var(--ink); }
+.reply .btn-primary { background: var(--rose-deep); color: #fff; }
+.reply .btn-primary:hover { background: #8f3d54; }
+.reply :focus-visible { outline-color: var(--rose-deep); }
+.note { margin: 0.9rem 0 0; font-size: 0.9rem; line-height: 1.5; color: rgba(58, 51, 81, 0.85); }
+.addr { font-weight: 600; user-select: all; overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+</style>
+
+<div class="sky" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div class="moon"></div>
+</div>
+
+<main>
+  <section id="envelopeScreen" class="screen" aria-label="A sealed letter">
+    <div class="scene">
+      <div class="env" id="env" aria-hidden="true">
+        <div class="env-back"></div>
+        <div class="env-paper"><span></span><span></span><span></span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal">
+          <span class="half l"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8a3850" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.7 1.1 5.6 3.2C13.9 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></span>
+          <span class="half r"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8a3850" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.7 1.1 5.6 3.2C13.9 6.1 15.6 5 17.6 5 21 5 23.1 8.4 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ask-open" id="askOpen">
+      <p class="eyebrow">A letter from ?</p>
+      <h1>I wrote you a <em>letter.</em></h1>
+      <p class="open-line" id="openLine" aria-live="polite">Would you like to open it?</p>
+      <div class="choices">
+        <button id="yesBtn" class="btn btn-primary yes" type="button">Yes, open it</button>
+        <span id="noSlot" class="slot"><button id="noBtn" class="btn btn-ghost" type="button">No</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="letterScreen" class="screen letter-screen" hidden>
+    <div class="letter-top">
+      <span class="eyebrow">A letter from ??</span>
+      <button id="skipBtn" class="link-btn" type="button">Show it all</button>
+    </div>
+
+    <article id="paper" class="paper" aria-label="Your letter">
+      <p class="salute pop-item">To you,</p>
+      <p class="msg pop-item">I don't know how to begin, so I'll begin with the truest thing: <strong>I'm sorry.</strong></p>
+      <p class="msg pop-item">I'm sorry for the words I said, and for the ones I should have said and didn't. I let pride get louder than how much you mean to me, and I hate that I did.</p>
+      <p class="msg pop-item">Since then, everything feels quieter. I still reach for my phone to tell you the small things, and then I remember. I miss your voice. I miss how ordinary days felt lighter with you in them.</p>
+      <p class="msg pop-item">I'm not asking you to forget what happened. I'm asking for a chance to listen, to really understand how it felt for you, and to do better.</p>
+      <p class="msg pop-item">If you read this far, thank you. That alone means more to me than I can say.</p>
+      <p class="closing pop-item">Always thinking of you,</p>
+      <p class="sign pop-item">burp</p>
+    </article>
+
+    <div id="askBlock" class="ask pop-item" hidden>
+      <h2>Would you like to <em>answer?</em></h2>
+      <p>Only if you want to. Either choice is okay.</p>
+      <div id="askChoices" class="choices">
+        <button id="answerBtn" class="btn btn-primary" type="button">Write an answer</button>
+        <button id="ignoreBtn" class="btn btn-ghost" type="button">Ignore</button>
+      </div>
+    </div>
+
+    <div id="ignoredBlock" class="ignored" hidden>
+      <p class="big">That's okay. Thank you for reading it. I'll be here if you ever change your mind.</p>
+      <button id="changeBtn" class="btn btn-ghost" type="button">Write an answer instead</button>
+    </div>
+
+    <form id="replyForm" class="paper reply in instant" hidden novalidate>
+      <h2>Your answer</h2>
+      <label for="replyName">Your name (optional)</label>
+      <input id="replyName" type="text" autocomplete="name" maxlength="80" placeholder="Who is this from?">
+      <label for="replyText">Write to this argbaeg..?</label>
+      <textarea id="replyText" rows="7" maxlength="1500" placeholder="Write it here, however it comes."></textarea>
+      <div class="reply-actions">
+        <a id="sendLink" class="btn btn-primary" href="#" aria-disabled="true">Send my answer</a>
+        <button id="copyBtn" class="btn btn-ink" type="button">Copy answer</button>
+      </div>
+      <p id="replyNote" class="note" aria-live="polite">Your answer goes to <span class="addr">HIM</span>. Tapping Send opens your email app with everything filled in, then you press send there.</p>
+    </form>
+  </section>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ADDRESS = 'jamesivansudario@gmail.com';
+
+  /* ---------- starry sky ---------- */
+  var cv = $('stars'), cx = cv.getContext('2d');
+  var stars = [], W = 0, H = 0, lastW = 0, lastH = 0;
+  function layoutSky() {
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cx.setTransform(d, 0, 0, d, 0, 0);
+    var n = Math.round(W * H / 13000);
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: 0.4 + Math.random() * 1.1,
+        p: Math.random() * 6.28, s: 0.4 + Math.random() * 1.2, a: 0.35 + Math.random() * 0.55 });
+    }
+    drawSky(0);
+  }
+  function drawSky(t) {
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var a = reduce ? s.a * 0.8 : s.a * (0.55 + 0.45 * Math.sin(t / 1000 * s.s + s.p));
+      cx.fillStyle = 'rgba(236,230,242,' + a.toFixed(3) + ')';
+      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fill();
+    }
+  }
+  function loop(t) { drawSky(t); requestAnimationFrame(loop); }
+  layoutSky();
+  if (!reduce) requestAnimationFrame(loop);
+
+  /* ---------- the envelope question ---------- */
+  var env = $('env'), askOpen = $('askOpen'), openLine = $('openLine');
+  var yesBtn = $('yesBtn'), noBtn = $('noBtn'), noSlot = $('noSlot');
+  var envelopeScreen = $('envelopeScreen'), letterScreen = $('letterScreen');
+  var nags = ['Would you like to open it?', 'Are you sure?', 'Please?', 'It won’t take long.',
+    'I wrote it just for you.', 'I’ve thought about this for a long time.', 'Just one tap. The big button.',
+    'I’ll wait right here.', 'Go on, press Yes.'];
+  var dodges = 0, running = false, opened = false, lastX = 0, lastY = 0, lastDodgeAt = 0;
+
+  function nagText() {
+    var n = nags.length;
+    return nags[dodges < n ? dodges : n - 3 + ((dodges - n) % 3)];
+  }
+
+  function dodge(ev) {
+    if (opened) return;
+    if (ev && typeof ev.clientX === 'number') { lastX = ev.clientX; lastY = ev.clientY; }
+    lastDodgeAt = Date.now();
+    var w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    if (!running) {
+      var r = noBtn.getBoundingClientRect();
+      noSlot.style.width = r.width + 'px';
+      noSlot.style.height = r.height + 'px';
+      noBtn.classList.add('run');
+      noBtn.style.transition = 'none';
+      noBtn.style.left = r.left + 'px';
+      noBtn.style.top = r.top + 'px';
+      void noBtn.offsetWidth;
+      noBtn.style.transition = '';
+      running = true;
+    }
+    var mx = 16, mt = 64, mb = 64;
+    var maxX = Math.max(mx, window.innerWidth - w - mx);
+    var maxY = Math.max(mt, window.innerHeight - h - mb);
+    var yr = yesBtn.getBoundingClientRect();
+    var best = null, bestScore = -1;
+    for (var i = 0; i < 40; i++) {
+      var x = mx + Math.random() * (maxX - mx);
+      var y = mt + Math.random() * (maxY - mt);
+      var overlapsYes = x < yr.right + 24 && x + w > yr.left - 24 && y < yr.bottom + 24 && y + h > yr.top - 24;
+      if (overlapsYes) continue;
+      var dist = Math.hypot(x + w / 2 - lastX, y + h / 2 - lastY);
+      if (dist > bestScore) { bestScore = dist; best = { x: x, y: y }; }
+      if (dist > 220) break;
+    }
+    if (!best) best = { x: mx, y: mt };
+    noBtn.style.left = best.x + 'px';
+    noBtn.style.top = best.y + 'px';
+
+    dodges++;
+    openLine.textContent = nagText();
+    yesBtn.style.setProperty('--yes-scale', String(Math.min(1 + dodges * 0.04, 1.3)));
+  }
+
+  noBtn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') dodge(e); });
+  noBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); dodge(e); });
+  noBtn.addEventListener('focus', function () { dodge(); });
+  noBtn.addEventListener('click', function (e) { e.preventDefault(); dodge(e); });
+  document.addEventListener('pointermove', function (e) {
+    if (!running || opened || e.pointerType !== 'mouse') return;
+    if (Date.now() - lastDodgeAt < 300) return;
+    var r = noBtn.getBoundingClientRect();
+    var near = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+    if (near < 90) dodge(e);
+  });
+
+  function clampNo() {
+    if (!running) return;
+    var w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+    var x = parseFloat(noBtn.style.left) || 0, y = parseFloat(noBtn.style.top) || 0;
+    noBtn.style.left = Math.min(Math.max(16, x), Math.max(16, window.innerWidth - w - 16)) + 'px';
+    noBtn.style.top = Math.min(Math.max(64, y), Math.max(64, window.innerHeight - h - 64)) + 'px';
+  }
+  window.addEventListener('resize', function () {
+    clampNo();
+    if (Math.abs(window.innerWidth - lastW) > 40 || Math.abs(window.innerHeight - lastH) > 160) {
+      lastW = window.innerWidth; lastH = window.innerHeight; layoutSky();
+    }
+  });
+  lastW = window.innerWidth; lastH = window.innerHeight;
+
+  /* ---------- opening ---------- */
+  yesBtn.addEventListener('click', function () {
+    if (opened) return;
+    opened = true;
+    yesBtn.disabled = true;
+    noBtn.classList.add('gone');
+    askOpen.classList.add('away');
+    env.classList.add('open');
+    setTimeout(function () { envelopeScreen.classList.add('leave'); }, reduce ? 0 : 2200);
+    setTimeout(showLetter, reduce ? 50 : 2700);
+  });
+
+  /* ---------- the letter ---------- */
+  var paper = $('paper'), askBlock = $('askBlock'), skipBtn = $('skipBtn');
+  var items = Array.prototype.slice.call(paper.querySelectorAll('.pop-item'));
+  var timers = [], idx = 0, finished = false;
+
+  function keepInView(el) {
+    var r = el.getBoundingClientRect();
+    var limit = window.innerHeight * 0.82;
+    if (r.bottom > limit) window.scrollBy({ top: r.bottom - limit, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function showAsk() {
+    if (finished) return;
+    finished = true;
+    skipBtn.hidden = true;
+    askBlock.hidden = false;
+    askBlock.classList.add('in');
+    if (reduce) askBlock.classList.add('instant');
+    keepInView(askBlock);
+  }
+  function next() {
+    if (idx >= items.length) { timers.push(setTimeout(showAsk, reduce ? 0 : 1300)); return; }
+    var el = items[idx++];
+    el.classList.add('in');
+    if (reduce) el.classList.add('instant');
+    keepInView(el);
+    var len = (el.textContent || '').length;
+    timers.push(setTimeout(next, reduce ? 0 : Math.min(900 + len * 16, 2800)));
+  }
+  function showLetter() {
+    envelopeScreen.hidden = true;
+    letterScreen.hidden = false;
+    window.scrollTo(0, 0);
+    paper.classList.add('in');
+    if (reduce) paper.classList.add('instant');
+    timers.push(setTimeout(next, reduce ? 0 : 1000));
+  }
+  skipBtn.addEventListener('click', function () {
+    timers.forEach(clearTimeout);
+    items.forEach(function (el) { el.classList.add('in', 'instant'); });
+    paper.classList.add('instant');
+    showAsk();
+  });
+
+  /* ---------- answer or ignore ---------- */
+  var askChoices = $('askChoices'), ignoredBlock = $('ignoredBlock'), replyForm = $('replyForm');
+  var replyName = $('replyName'), replyText = $('replyText'), sendLink = $('sendLink');
+  var copyBtn = $('copyBtn'), replyNote = $('replyNote');
+
+  function openReply() {
+    askChoices.hidden = true;
+    ignoredBlock.hidden = true;
+    replyForm.hidden = false;
+    replyForm.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { replyText.focus({ preventScroll: true }); }, reduce ? 0 : 450);
+  }
+  $('answerBtn').addEventListener('click', openReply);
+  $('changeBtn').addEventListener('click', openReply);
+  $('ignoreBtn').addEventListener('click', function () {
+    askChoices.hidden = true;
+    replyForm.hidden = true;
+    ignoredBlock.hidden = false;
+    keepInView(ignoredBlock);
+  });
+
+  function answerBody() {
+    var text = replyText.value.trim();
+    var name = replyName.value.trim();
+    return name ? text + '\n\n' + name : text;
+  }
+  function refreshLink() {
+    var has = replyText.value.trim().length > 0;
+    sendLink.setAttribute('aria-disabled', has ? 'false' : 'true');
+    sendLink.setAttribute('href', has
+      ? 'mailto:' + ADDRESS + '?subject=' + encodeURIComponent('My answer to your letter') + '&body=' + encodeURIComponent(answerBody())
+      : '#');
+  }
+  replyText.addEventListener('input', refreshLink);
+  replyName.addEventListener('input', refreshLink);
+  replyForm.addEventListener('submit', function (e) { e.preventDefault(); });
+
+  sendLink.addEventListener('click', function (e) {
+    if (replyText.value.trim().length === 0) {
+      e.preventDefault();
+      replyNote.textContent = 'Write a few words first, then press Send.';
+      replyText.focus();
+      return;
+    }
+    refreshLink();
+    replyNote.textContent = 'If your email app opened, press send there. If nothing happened, tap Copy answer and email it to ' + ADDRESS + '.';
+  });
+
+  copyBtn.addEventListener('click', function () {
+    if (replyText.value.trim().length === 0) {
+      replyNote.textContent = 'Write a few words first, then copy.';
+      replyText.focus();
+      return;
+    }
+    var full = answerBody();
+    var done = function () { replyNote.textContent = 'Copied. Paste it into an email to ' + ADDRESS + '.'; };
+    var fallback = function () {
+      replyText.focus(); replyText.select();
+      replyNote.textContent = 'Your answer is selected. Copy it, then paste it into an email to ' + ADDRESS + '.';
+    };
+    try {
+      navigator.clipboard.writeText(full).then(done, fallback);
+    } catch (err) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
